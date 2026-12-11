@@ -1,11 +1,13 @@
-# Customer-Churn-Analysis
+# Peloton Churn Prediction, End-to-End Machine Learning Project.
 
 <!--TOC-->
 
 ## Table of contents
 - [The problem we're solving.](#The-problem-we're-solving.)
 - [About the project and datasets.](#About-the-project-and-datasets.)
-
+- [Technologies and Frameworks used in this project.](#Technologies-and-Frameworks-used-in-this-project.)
+- [Roadblocks and how I solved them](#Roadblocks-and-how-I-solved-them.)
+- 
 <!--TOC-->
 
 
@@ -19,7 +21,7 @@ Both project description and both datasets where obtained through [Data Career S
 AI with contents like hands-on projects. More information about the project can be found [here](https://www.datacareerschool.com/datalabs/customer-churn-analysis).
 
 #### About the datasets.
-```diff
+```
 * subscriptions.csv — Customer records containing information about each customer's personal, account and subscription information. Contains 4200 records.
     * customer_id — A unique id assigned to each customer.
     * signup_date — The date the customer first signed up to join the fitness app. In 'YYYY-MM-DD' format
@@ -41,3 +43,16 @@ AI with contents like hands-on projects. More information about the project can 
     * classes_booked — Number of classes booked.
     * support_tickets — Number of support tickets created.
 ```
+
+
+## Technologies and Frameworks used in this project.
+    Python 3.14.8.
+
+## Roadblocks and how I solved them.
+    Issues with combining DataFrames of different lengths. 
+
+    - Cause of issue: Mismatch with length between the two different DataFrames resulted in certain rows containing NULL values when combining them together.
+    - Solution: Grouped customers in the longer DataFrame together in order to match the length of the other DataFrame before combining them into a dataset with no missing values.
+
+    
+    

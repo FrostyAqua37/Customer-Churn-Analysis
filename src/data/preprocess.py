@@ -17,7 +17,7 @@ def replace_null(dataframe:pd.DataFrame) -> pd.DataFrame:
 
     return dataframe
 
-def preprocess_data(dataframe:pd.DataFrame) -> pd.DataFrame:
+def preprocess_data(dataframe:pd.DataFrame, target:str = 'churned') -> pd.DataFrame:
     """
     Cleaning dataframe for further processing.
     Actions performed on dataframe;
@@ -27,6 +27,24 @@ def preprocess_data(dataframe:pd.DataFrame) -> pd.DataFrame:
         - Dropping unnecessary columns like customer_id.
         - Converting minutes_active from float to integer datatype.
     """
+
+    dataframe.columns = dataframe.columns.str.strip()   # Removing whitespace.
+    dataframe['plan_tier'] = dataframe['plan_tier'].str.lower()
+
+    if target in dataframe.columns and dataframe[target].dtype == 'object':
+        # Replacing churn values with 0s and 1s, and removing whitespace.
+        dataframe[target] = dataframe[target].str.strip().map({'no': 0, 'yes': 1})
+
+    for col in ('customer_id', 'customer_ID', 'customerID'):
+        # Dropping unnecessary columns.
+        if col in dataframe.columns:
+            dataframe = dataframe.drop(col, axis=1)
+
+    if 'minutes_active' in dataframe.columns and dataframe['minutes_active'].dtype == 'float64':
+        # Converting column from float64 to int64
+        dataframe['minutes_active'] = dataframe['minutes_active'].astype('int64')
+
+    return dataframe
 
 usage = pd.read_csv('../../data/raw data/usage.csv')
 subscriptions = pd.read_csv('../../data/raw data/subscriptions.csv')
