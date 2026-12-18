@@ -1,5 +1,4 @@
 import pandas as pd
-from rich import print
 
 def combine_dataframes(**kwargs) -> pd.DataFrame:
     # Takes in 2 or more dataframes packed in a dictionary and combined.
@@ -27,7 +26,6 @@ def preprocess_data(dataframe:pd.DataFrame, target:str = 'churned') -> pd.DataFr
         - Dropping unnecessary columns like customer_id.
         - Converting minutes_active from float to integer datatype.
     """
-
     dataframe.columns = dataframe.columns.str.strip()   # Removing whitespace.
     dataframe['plan_tier'] = dataframe['plan_tier'].str.lower()
 
